@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>毛小孩の家 - 寵物美容工作室</title>
+  <title>uli有隻糰 - 溫馨寵物寄宿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #f6a27e;
-      --primary-dark: #e07a5f;
-      --secondary: #81b29a;
-      --bg: #fdfaf6;
-      --card-bg: #ffffff;
-      --text-main: #3d405b;
-      --text-muted: #6b7082;
-      --border: #f0eae1;
-      --shadow: 0 8px 24px rgba(61, 64, 91, 0.08);
-      --radius: 18px;
+      --wood-dark: #4a3525;
+      --wood-main: #8c5e3c;
+      --wood-light: #c89f7b;
+      --sage: #6f8a6e;
+      --bg: #f6efe6;
+      --bg-pattern: #efe5d8;
+      --card-bg: #fffcf7;
+      --card-header: #f3e9dc;
+      --text-main: #3e2e23;
+      --text-muted: #7a6657;
+      --border: #e4d5c3;
+      --shadow: 0 10px 28px rgba(74, 53, 37, 0.08);
+      --radius: 20px;
     }
 
     * {
@@ -28,75 +31,104 @@
     }
 
     body {
-      font-family: 'Noto Sans TC', sans-serif;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
       background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text-main);
-      line-height: 1.7;
-      padding-bottom: 60px;
+      line-height: 1.8;
+      padding-bottom: 64px;
     }
 
     .container {
       width: 100%;
-      max-width: 1000px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* 頂部 Header & 介紹 */
+    /* 頂部 Header：溫馨木屋玄關 */
     header {
-      background: linear-gradient(135deg, #fff5eb 0%, #ffece4 100%);
-      padding: 48px 0 36px;
-      border-bottom: 2px dashed #f3d5c5;
-      margin-bottom: 36px;
+      background: linear-gradient(160deg, #f2e4d3 0%, #ead6bf 100%);
+      padding: 52px 0 42px;
+      border-bottom: 3px solid var(--wood-light);
+      box-shadow: 0 4px 16px rgba(74, 53, 37, 0.06);
+      margin-bottom: 44px;
     }
 
     .shop-title-badge {
-      display: inline-block;
-      background-color: var(--secondary);
-      color: #fff;
-      font-size: 0.9rem;
-      padding: 4px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--sage);
+      color: #fffcf7;
+      font-size: 0.92rem;
+      padding: 5px 16px;
       border-radius: 999px;
-      font-weight: 500;
-      margin-bottom: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(111, 138, 110, 0.25);
     }
 
     h1.shop-name {
-      font-size: 2.4rem;
-      color: var(--primary-dark);
+      font-size: 2.5rem;
+      color: var(--wood-dark);
       margin-bottom: 16px;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
     }
 
     .intro-text {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--text-main);
       margin-bottom: 24px;
-      max-width: 760px;
+      max-width: 720px;
+      background: rgba(255, 252, 247, 0.65);
+      padding: 18px 22px;
+      border-radius: 16px;
+      border-left: 4px solid var(--wood-main);
     }
 
     .intro-text p + p {
       margin-top: 8px;
     }
 
+    .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--wood-light);
+      color: var(--wood-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(74, 53, 37, 0.04);
+    }
+
     .info-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-top: 24px;
+      margin-top: 26px;
     }
 
     .info-card {
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 14px rgba(74, 53, 37, 0.05);
     }
 
     .info-card .label {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
       font-weight: 500;
       display: flex;
@@ -106,63 +138,49 @@
     }
 
     .info-card .value {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--wood-dark);
     }
 
     .info-card .value a {
-      color: var(--primary-dark);
+      color: var(--wood-main);
       text-decoration: none;
     }
 
-    .features-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .tag {
-      background-color: #fff;
-      border: 1px solid #ebd4cb;
-      color: var(--primary-dark);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: 500;
+    .info-card .value a:hover {
+      text-decoration: underline;
     }
 
     /* 主要區塊結構 */
     section {
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .section-title {
-      font-size: 1.7rem;
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      position: relative;
+      font-size: 1.65rem;
+      color: var(--wood-dark);
+      display: inline-block;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
     .section-title::after {
       content: "";
       display: block;
-      width: 40px;
+      width: 48px;
       height: 4px;
-      background-color: var(--primary);
-      border-radius: 2px;
+      background-color: var(--wood-main);
+      border-radius: 999px;
       margin: 8px auto 0;
     }
 
-    /* 中間：價目表 & 作品照 */
+    /* 中間：寄宿價目 & 住宿環境 */
     .middle-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -174,7 +192,7 @@
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       display: flex;
       flex-direction: column;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -182,46 +200,46 @@
 
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(61, 64, 91, 0.12);
+      box-shadow: 0 14px 32px rgba(74, 53, 37, 0.12);
     }
 
     .card-header {
-      padding: 16px 20px;
-      background: #faf7f2;
-      border-bottom: 1px solid var(--border);
+      padding: 16px 22px;
+      background: var(--card-header);
+      border-bottom: 1.5px solid var(--border);
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--text-main);
+      color: var(--wood-dark);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .card-body {
-      padding: 20px;
+      padding: 22px;
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #fff;
+      background-color: var(--card-bg);
       flex: 1;
     }
 
     .card-body img {
       max-width: 100%;
       height: auto;
-      border-radius: 10px;
+      border-radius: 12px;
       display: block;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 3px 10px rgba(74, 53, 37, 0.06);
     }
 
-    /* 下方：衛教卡（美容後照護） */
+    /* 下方：入住小叮嚀 */
     .care-section .care-card {
       background: var(--card-bg);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       overflow: hidden;
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -229,38 +247,81 @@
       padding: 24px;
     }
 
+    /* 小工具按鈕區 */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .tool-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--wood-light);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      text-decoration: none;
+      color: var(--wood-dark);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .tool-btn:hover {
+      transform: translateY(-4px);
+      background-color: var(--wood-main);
+      color: #fffcf7;
+      border-color: var(--wood-main);
+    }
+
+    .tool-btn .tool-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .tool-btn .tool-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .tool-btn:hover .tool-desc {
+      color: #f3e9dc;
+    }
+
     /* 頁尾 */
     footer {
       text-align: center;
-      padding-top: 20px;
-      font-size: 0.9rem;
+      padding-top: 24px;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      max-width: 1000px;
+      border-top: 1.5px dashed var(--border);
+      max-width: 980px;
       margin: 0 auto;
     }
 
     /* 行動裝置響應式調整 */
     @media (max-width: 768px) {
       header {
-        padding: 32px 0 24px;
+        padding: 36px 0 28px;
       }
 
       h1.shop-name {
-        font-size: 1.9rem;
+        font-size: 2rem;
       }
 
       .intro-text {
         font-size: 1rem;
+        padding: 14px 16px;
       }
 
       .middle-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 22px;
       }
 
       .card-body {
-        padding: 14px;
+        padding: 16px;
       }
 
       .section-title {
@@ -271,31 +332,32 @@
 </head>
 <body>
 
-  <!-- 1. 最上面：店名、介紹、營業時間、預約電話 -->
+  <!-- 1. 最上面：店名、寄宿介紹、營業時間、預約方式 -->
   <header>
     <div class="container">
-      <div class="shop-title-badge">🐾 寵物美容工作室</div>
-      <h1 class="shop-name">毛小孩の家</h1>
+      <div class="shop-title-badge">🏡 溫馨木屋寵物寄宿</div>
+      <h1 class="shop-name">uli有隻糰</h1>
 
       <div class="intro-text">
-        <p>我們是一間開在住宅區的小型寵物美容工作室，一次只接一隻，不關籠、不趕時間。</p>
-        <p>怕生、年紀大、第一次美容的毛孩，都可以慢慢來。</p>
+        <p>歡迎來到 uli有隻糰！這裡就像毛孩的第二個木頭小家，採不關籠的溫馨居家陪伴，讓寶貝在熟悉的沙發與木地板上自在休息。</p>
+        <p>無論是出遠門旅遊還是臨時加班，我們都會像家人一樣細心照料每一隻來住的小糰子，讓您安心把寶貝交給我們。</p>
       </div>
 
       <div class="features-list">
-        <span class="tag">🐶 服務對象：小型犬、中大型犬、貓</span>
-        <span class="tag">✨ 一對一美容</span>
-        <span class="tag">📷 美容過程可拍照回報給飼主</span>
+        <span class="tag">🐾 接待對象：小型犬、中大型犬、貓咪</span>
+        <span class="tag">🪵 居家不關籠陪伴</span>
+        <span class="tag">📸 每日早晚拍照回報</span>
+        <span class="tag">🥣 可配合客製餵食與用藥</span>
       </div>
 
       <div class="info-cards">
         <div class="info-card">
-          <div class="label">🕒 營業時間</div>
-          <div class="value">週二至週日 10:00–19:00<br><small style="font-weight: normal; color: #888;">(週一公休)</small></div>
+          <div class="label">🕒 接送與參觀時間</div>
+          <div class="value">週二至週日 10:00–20:00<br><small style="font-weight: normal; color: #7a6657;">(週一休館整理，採預約制)</small></div>
         </div>
 
         <div class="info-card">
-          <div class="label">📞 預約電話</div>
+          <div class="label">📞 預約專線</div>
           <div class="value">
             <a href="tel:0900000000">0900-000-000</a>
           </div>
@@ -303,58 +365,79 @@
 
         <div class="info-card">
           <div class="label">💬 LINE 預約</div>
-          <div class="value">@maoxiaohai</div>
+          <div class="value">@uli_tuan</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 2. 中間：價目表和作品照 -->
+    <!-- 1.5 小屋實用小工具 -->
     <section>
       <div class="section-header">
-        <h2 class="section-title">服務價目與美容作品</h2>
+        <h2 class="section-title">小屋實用小工具</h2>
+      </div>
+      <div class="tools-grid">
+        <a href="calc.html" class="tool-btn">
+          <span class="tool-title">🧮 寄宿天數與價格試算</span>
+          <span class="tool-desc">選房型、輸入天數，馬上算出預估費用</span>
+        </a>
+        <a href="mood.html" class="tool-btn">
+          <span class="tool-title">🔍 毛孩情緒訊號對照表</span>
+          <span class="tool-desc">點選毛孩的動作，查出牠的心情與安撫方式</span>
+        </a>
+        <a href="sop.html" class="tool-btn">
+          <span class="tool-title">📝 寄宿日程與狀況 SOP</span>
+          <span class="tool-desc">填寫作息與注意事項，一鍵產生可複製文字</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. 中間：寄宿價目表 & 小屋日常照 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">寄宿方案與小屋日常</h2>
       </div>
 
       <div class="middle-grid">
         <!-- 價目表 -->
         <article class="card">
           <div class="card-header">
-            <span>📋</span> 服務價目表
+            <span>📋</span> 寄宿價目表
           </div>
           <div class="card-body">
-            <img src="price.png" alt="毛小孩の家 服務價目表" loading="lazy">
+            <img src="price.png" alt="uli有隻糰 寄宿價目表" loading="lazy">
           </div>
         </article>
 
-        <!-- 作品照 -->
+        <!-- 小屋日常照 -->
         <article class="card">
           <div class="card-header">
-            <span>✂️</span> 美容作品照
+            <span>🛋️</span> 小屋日常與毛孩住宿
           </div>
           <div class="card-body">
-            <img src="photo.png" alt="毛小孩の家 美容作品照" loading="lazy">
+            <img src="photo.png" alt="uli有隻糰 小屋日常與毛孩住宿照" loading="lazy">
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. 下面：衛教卡（美容後照護） -->
+    <!-- 3. 下面：入住小叮嚀 -->
     <section class="care-section">
       <div class="section-header">
-        <h2 class="section-title">美容後照護</h2>
+        <h2 class="section-title">入住小叮嚀</h2>
       </div>
 
       <div class="care-card">
         <div class="card-body">
-          <img src="care.png" alt="美容後照護衛教卡" loading="lazy">
+          <img src="care.png" alt="uli有隻糰 入住小叮嚀" loading="lazy">
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 毛小孩の家 寵物美容工作室 · 課堂練習示範頁面</p>
+    <p>© uli有隻糰 溫馨寵物寄宿 · 製作人：何小糰</p>
   </footer>
 
 </body>

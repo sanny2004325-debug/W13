@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>寄宿日程與狀況SOP產生器 - uli有隻糰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wood-dark: #4a3525;
+      --wood-main: #8c5e3c;
+      --wood-light: #c89f7b;
+      --sage: #6f8a6e;
+      --bg: #f6efe6;
+      --bg-pattern: #efe5d8;
+      --card-bg: #fffcf7;
+      --card-header: #f3e9dc;
+      --text-main: #3e2e23;
+      --text-muted: #7a6657;
+      --border: #e4d5c3;
+      --shadow: 0 10px 28px rgba(74, 53, 37, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-pattern) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.8;
+      padding-bottom: 64px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      background: linear-gradient(160deg, #f2e4d3 0%, #ead6bf 100%);
+      padding: 36px 0 28px;
+      border-bottom: 3px solid var(--wood-light);
+      margin-bottom: 36px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--card-bg);
+      color: var(--wood-dark);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--wood-light);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background-color: var(--wood-main);
+      color: #fffcf7;
+      transform: translateY(-2px);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      padding: 16px 24px;
+      background: var(--card-header);
+      border-bottom: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--wood-dark);
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--wood-dark);
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      background-color: #fff;
+      color: var(--text-main);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--wood-main);
+    }
+
+    .gen-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--wood-main);
+      color: #fffcf7;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gen-btn:hover {
+      background-color: var(--wood-dark);
+      transform: translateY(-2px);
+    }
+
+    .output-box {
+      display: none;
+      background: var(--card-bg);
+      border: 2px solid var(--wood-light);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .output-box.show {
+      display: block;
+    }
+
+    .output-text {
+      width: 100%;
+      min-height: 220px;
+      background: #faf4ec;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+
+    .copy-btn {
+      background-color: var(--sage);
+      color: #fffcf7;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .copy-msg {
+      margin-left: 12px;
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1.5px dashed var(--border);
+      max-width: 820px;
+      margin: 32px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="back-btn">🏠 回 uli有隻糰 首頁</a>
+      <h1>📝 寄宿日程與狀況 SOP 產生器</h1>
+      <p class="subtitle">填寫毛孩的作息與常見狀況，一鍵產生可以直接複製傳給飼主或夥伴的照護說明</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">🐾 填寫毛孩寄宿資訊</div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="petName">毛孩名字</label>
+          <input type="text" id="petName" placeholder="例如：小糰、麻糬" value="小糰">
+        </div>
+
+        <div class="form-group">
+          <label for="feedTime">每日餵食時間與份量</label>
+          <input type="text" id="feedTime" placeholder="例如：早晚 08:30 / 18:30，各一匙飼料＋溫水" value="早晚 08:30 / 18:30，各一碗飼料">
+        </div>
+
+        <div class="form-group">
+          <label for="walkTime">散步 / 放風時間</label>
+          <input type="text" id="walkTime" placeholder="例如：早上 09:30 與傍晚 17:30 各散步 20 分鐘" value="早上 09:30 與傍晚 17:30 各放風 20 分鐘">
+        </div>
+
+        <div class="form-group">
+          <label for="sopType">最需要注意的狀況 SOP</label>
+          <select id="sopType">
+            <option value="noEat">🍚 緊張不吃飯：先不強迫，換安靜木屋角落＋加一點溫水或肉泥誘導，若超過24小時未進食立即回報飼主。</option>
+            <option value="bark">🔊 分離焦慮一直叫：先檢查是否想上廁所或口渴，陪伴安撫並給予嗅聞墊轉移注意力，不責罵。</option>
+            <option value="stomach">💩 軟便或拉肚子：暫停零食改為少量多餐，補充電解質水並拍照記錄，觀察精神狀況後回報飼主。</option>
+            <option value="hide">🙈 躲起來不出來：尊重毛孩空間，不強行抱出，把水碗與貓砂盆／尿布墊放在附近，輕聲說話建立安全感。</option>
+          </select>
+        </div>
+
+        <button class="gen-btn" onclick="generateSOP()">✨ 產生照護日程與 SOP</button>
+      </div>
+    </div>
+
+    <div class="output-box" id="outputBox">
+      <textarea class="output-text" id="outputText" readonly></textarea>
+      <div>
+        <button class="copy-btn" onclick="copyText()">📋 一鍵複製文字</button>
+        <span class="copy-msg" id="copyMsg"></span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© uli有隻糰 溫馨寵物寄宿 · 製作人：何小糰</p>
+  </footer>
+
+  <script>
+    function generateSOP() {
+      const name = document.getElementById('petName').value.trim() || '毛孩';
+      const feed = document.getElementById('feedTime').value.trim() || '依飼主指示時間';
+      const walk = document.getElementById('walkTime').value.trim() || '每日早晚放風';
+      const sopSelect = document.getElementById('sopType');
+      const sopText = sopSelect.options[sopSelect.selectedIndex].text;
+
+      const result =
+`【uli有隻糰 溫馨寵物寄宿｜${name} 照護日程表】
+🏡 照顧原則：居家不關籠陪伴，每日早晚拍照回報
+
+📅 每日作息安排：
+• 08:00 起床互動、清潔環境與更換飲水
+• 餵食時間：${feed}
+• 放風散步：${walk}
+• 21:00 睡前檢查門窗、關燈準備休息
+
+🛠️ 突發狀況處理 SOP：
+• ${sopText}
+• 若有異常精神不振或外傷，第一時間拍照錄影並聯繫飼主確認就醫。`;
+
+      document.getElementById('outputText').value = result;
+      document.getElementById('outputBox').classList.add('show');
+      document.getElementById('copyMsg').textContent = '';
+    }
+
+    function copyText() {
+      const textarea = document.getElementById('outputText');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        document.getElementById('copyMsg').textContent = '✅ 已複製！可以直接貼上囉';
+      });
+    }
+  </script>
+</body>
+</html>
