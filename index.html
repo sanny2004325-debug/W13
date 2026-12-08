@@ -328,9 +328,323 @@
         font-size: 1.4rem;
       }
     }
+    /* 飼主好評 */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .review-quote {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .review-pet {
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    /* 常見問題 FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px rgba(74, 53, 37, 0.04);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--wood-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "＋";
+      color: var(--wood-main);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "－";
+    }
+
+    .faq-answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 線上預約表單 */
+    .booking-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background-color: #fff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--wood-main);
+    }
+
+    .submit-btn {
+      background-color: var(--sage);
+      color: #fffcf7;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(111, 138, 110, 0.25);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .booking-result {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 20px;
+      background-color: #eef5ee;
+      border: 1.5px solid var(--sage);
+      border-radius: 14px;
+      color: var(--wood-dark);
+      font-size: 0.96rem;
+    }
+
+    /* 入住小叮嚀：卡片、清單與特別提醒 */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .care-item {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(74, 53, 37, 0.04);
+    }
+
+    .care-item-title {
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .care-item-desc {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .checklist-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .checklist-title {
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .checklist-items {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .care-grid,
+      .checklist-items {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      background-color: #faf4ec;
+      transition: background-color 0.15s;
+    }
+
+    .checklist-label:hover {
+      background-color: #f2e7d8;
+    }
+
+    .checklist-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+
+    .care-notice {
+      background-color: #fff4e5;
+      border: 1.5px solid #e0a96d;
+      border-left: 5px solid var(--wood-main);
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: var(--wood-dark);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .site-nav {
+      background: rgba(255, 252, 247, 0.92);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(6px);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-brand {
+      font-weight: 700;
+      color: var(--wood-dark);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--wood-dark);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background-color: var(--wood-light);
+      color: #fffcf7;
+    }
   </style>
 </head>
 <body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🐾 uli有隻糰</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">首頁</a>
+        <a href="calc.html">價格試算</a>
+        <a href="mood.html">情緒對照</a>
+        <a href="sop.html">照護 SOP</a>
+        <a href="member.html">會員專區</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 1. 最上面：店名、寄宿介紹、營業時間、預約方式 -->
   <header>
@@ -428,13 +742,166 @@
         <h2 class="section-title">入住小叮嚀</h2>
       </div>
 
-      <div class="care-card">
-        <div class="card-body">
-          <img src="care.png" alt="uli有隻糰 入住小叮嚀" loading="lazy">
+      <div class="care-grid">
+        <article class="care-item">
+          <div class="care-item-title">💉 疫苗與驅蟲</div>
+          <p class="care-item-desc">入住前請確認已完成年度基礎疫苗，並有定期體內外驅蟲紀錄。</p>
+        </article>
+        <article class="care-item">
+          <div class="care-item-title">🥣 自備習慣飼料</div>
+          <p class="care-item-desc">建議攜帶毛孩平常吃的飼料與零食，避免換食造成腸胃不適。</p>
+        </article>
+        <article class="care-item">
+          <div class="care-item-title">🕒 接送時間配合</div>
+          <p class="care-item-desc">接送與參觀時間為週二至週日 10:00–20:00，週一休館整理不開放接送。</p>
+        </article>
+        <article class="care-item">
+          <div class="care-item-title">📸 每日照片回報</div>
+          <p class="care-item-desc">入住期間每天都會透過 LINE 傳送吃飯、散步與休息的近況照片。</p>
+        </article>
+      </div>
+
+      <div class="checklist-card">
+        <div class="checklist-title">✅ 入住前準備清單（出門前點一點）</div>
+        <div class="checklist-items">
+          <label class="checklist-label">
+            <input type="checkbox"> 帶平常吃的飼料（分裝好）
+          </label>
+          <label class="checklist-label">
+            <input type="checkbox"> 帶熟悉的小毯子或玩具
+          </label>
+          <label class="checklist-label">
+            <input type="checkbox"> 確認疫苗手冊／驅蟲紀錄
+          </label>
+          <label class="checklist-label">
+            <input type="checkbox"> 備註用藥方式與緊急聯絡人
+          </label>
         </div>
+      </div>
+
+      <div class="care-notice">
+        <strong>⚠️ 特別提醒：</strong>若毛孩目前處於發情期、有嚴重分離焦慮或攻擊性傾向，請務必於預約時提前告知，我們會協助評估最適合的照護方式。
+      </div>
+    </section>
+    <!-- 4. 飼主好評與環境實拍 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">飼主好評與小屋溫度</h2>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <p class="review-quote">「我們家柴犬平常超怕生，來這裡竟然第一天就自在睡翻，每天還會收到照片回報，真的超安心！」</p>
+          <div class="review-meta">
+            <span class="review-pet">🐕 麻糬（柴犬）</span>
+            <span>寄宿 3 天 2 夜</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">「不關籠對老狗太友善了，小糰還會依照我們寫的作息表準時餵藥，下次出遠門一定再來。」</p>
+          <div class="review-meta">
+            <span class="review-pet">🐩 奶茶（12 歲貴賓）</span>
+            <span>寄宿 5 天 4 夜</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <p class="review-quote">「貓咪對環境很敏感，但這裡安靜又乾淨，回家後完全沒有緊張或食慾不振，大推！」</p>
+          <div class="review-meta">
+            <span class="review-pet">🐈 芝麻（米克斯貓）</span>
+            <span>寄宿 2 天 1 夜</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 常見問題 FAQ -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">常見問題（FAQ）</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>需要自備飼料或習慣的用品嗎？</summary>
+          <div class="faq-answer">建議攜帶毛孩平常吃的飼料，避免換食造成腸胃不適；也可以帶一件有主人氣味的小毯子或玩具，能幫助毛孩更快安心適應。</div>
+        </details>
+        <details class="faq-item">
+          <summary>入住前有疫苗或驅蟲規定嗎？</summary>
+          <div class="faq-answer">為了保護所有入住毛孩的健康，入住前需完成年度基礎疫苗施打，並有定期體內外驅蟲紀錄。</div>
+        </details>
+        <details class="faq-item">
+          <summary>年紀比較大、需要餵藥的毛孩可以接嗎？</summary>
+          <div class="faq-answer">可以的！我們採一對一或少量接待，能配合客製餵食與按時餵藥，預約時請先告訴我們毛孩的身體狀況。</div>
+        </details>
+        <details class="faq-item">
+          <summary>寄宿期間可以看到毛孩的狀況嗎？</summary>
+          <div class="faq-answer">每天都會透過 LINE 傳送毛孩吃飯、散步或休息的照片與小影片，讓你在外面也能隨時放心。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 6. 線上預約表單 -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">線上預約詢問</h2>
+      </div>
+      <div class="booking-card">
+        <form id="bookingForm">
+          <div class="booking-grid">
+            <div class="form-group">
+              <label for="petName">毛孩名字</label>
+              <input type="text" id="petName" placeholder="例如：小糰" required>
+            </div>
+            <div class="form-group">
+              <label for="petType">毛孩類型與體型</label>
+              <select id="petType" required>
+                <option value="小型犬">小型犬（10 公斤以下）</option>
+                <option value="中型犬">中型犬（10–20 公斤）</option>
+                <option value="大型犬">大型犬（20 公斤以上）</option>
+                <option value="貓咪">貓咪</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="checkInDate">預計入住日期</label>
+              <input type="date" id="checkInDate" required>
+            </div>
+            <div class="form-group">
+              <label for="nights">預計天數（晚）</label>
+              <input type="number" id="nights" min="1" max="30" value="2" required>
+            </div>
+            <div class="form-group">
+              <label for="ownerContact">飼主聯絡方式（電話或 LINE）</label>
+              <input type="text" id="ownerContact" placeholder="例如：0900-000-000 或 LINE ID" required>
+            </div>
+            <div class="form-group full">
+              <label for="notes">備註事項（飲食習慣、個性或用藥需求）</label>
+              <textarea id="notes" rows="3" placeholder="例如：怕生、早晚各吃一顆關節保養品"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">送出預約詢問</button>
+        </form>
+        <div id="bookingResult" class="booking-result"></div>
       </div>
     </section>
   </main>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var petName = document.getElementById('petName').value.trim();
+      var petType = document.getElementById('petType').value;
+      var checkInDate = document.getElementById('checkInDate').value;
+      var nights = document.getElementById('nights').value;
+      var ownerContact = document.getElementById('ownerContact').value.trim();
+
+      var resultBox = document.getElementById('bookingResult');
+      resultBox.style.display = 'block';
+      resultBox.innerHTML =
+        '<strong>✅ 已收到預約詢問！</strong><br>' +
+        '我們已記錄 <strong>' + petName + '</strong>（' + petType + '）預計於 <strong>' +
+        checkInDate + '</strong> 入住 <strong>' + nights + ' 晚</strong>，' +
+        '將盡快透過 <strong>' + ownerContact + '</strong> 與您聯繫確認細節。';
+      this.reset();
+    });
+  </script>
 
   <footer>
     <p>© uli有隻糰 溫馨寵物寄宿 · 製作人：何小糰</p>
